@@ -1,8 +1,8 @@
 % =====================================================================
 %  CI-3661 — Tarea 2 (Prolog) — Septiembre–Diciembre 2026
 %  Problema 2: base de datos académica
-%  Nombre:
-%  Carnet:
+%  Nombre: Nazareth Colmenares
+%  Carnet: 20-10017
 % =====================================================================
 :- encoding(utf8).
 

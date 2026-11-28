@@ -1,8 +1,8 @@
 % =====================================================================
 %  CI-3661 — Tarea 2 (Prolog) — Septiembre–Diciembre 2026
 %  Problema 3: compresión de listas
-%  Nombre:
-%  Carnet:
+%  Nombre: Nazareth Colmenares
+%  Carnet: 20-10017
 % =====================================================================
 :- encoding(utf8).
 
