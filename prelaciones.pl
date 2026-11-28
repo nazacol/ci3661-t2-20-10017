@@ -34,3 +34,12 @@ prela(ci3725, ci4721).
 % no_miembro(+X, +Lista)
 
 % cadena_segura(+A, ?B, ?Camino)
+
+% prelacion_total(?A, ?B)
+% A prela a B directamente o a través de materias intermedias.
+prelacion_total(A, B) :-
+    prela(A, B).
+
+prelacion_total(A, B) :-
+    prela(A, Intermedia),
+    prelacion_total(Intermedia, B).
