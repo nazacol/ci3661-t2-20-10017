@@ -54,3 +54,20 @@ La consulta aplazado(kyoko) tiene éxito dos veces. Kyoko obtuvo
 35 en ma1111 y 48 en ci3725. Cada nota menor que 50 le da a Prolog
 una forma distinta de demostrar que Kyoko está aplazada. Por eso
 la respuesta se repite y es el comportamiento esperado.
+
+Problema 2(e)
+
+La consulta companeros(madoka, homura) tiene éxito dos veces
+porque Madoka y Homura comparten dos materias: ci2613 y ci3661.
+Cada materia le da a Prolog una forma distinta de demostrar
+que son compañeros.
+
+En companeros(X, Y), con la comparación al final, Prolog primero
+encuentra a dos estudiantes inscritos en la misma materia y luego
+compara sus nombres. Así descarta pares como madoka-madoka.
+
+En la variante companeros_antes(X, Y), la comparación se hace
+cuando X y Y todavía son variables distintas. La comparación
+tiene éxito en ese momento, pero luego ambas variables pueden
+tomar el mismo valor. Por eso aparecen pares como madoka-madoka
+y mami-mami.

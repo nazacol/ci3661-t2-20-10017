@@ -89,3 +89,10 @@ aprobo_todas(Estudiante, [Materia | Resto]) :-
 puede_inscribir(Estudiante, Materia) :-
     requisitos(Materia, Requisitos),
     aprobo_todas(Estudiante, Requisitos).
+
+% companeros(?E1, ?E2)
+% E1 y E2 son estudiantes distintos inscritos en una misma materia.
+companeros(E1, E2) :-
+    cursa(E1, Materia),
+    cursa(E2, Materia),
+    E1 \== E2.
