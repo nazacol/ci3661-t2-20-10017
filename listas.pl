@@ -26,3 +26,19 @@ contar_corrida(Elemento, [Elemento | Resto], Acumulado, Cantidad, Pendiente) :-
     contar_corrida(Elemento, Resto, NuevoAcumulado, Cantidad, Pendiente).
 contar_corrida(Elemento, [Siguiente | Resto], Acumulado, Acumulado, [Siguiente | Resto]) :-
     Elemento \== Siguiente.
+
+% expandir(+Comprimida, ?Lista)
+% Lista contiene cada elemento repetido según la cantidad positiva de su par.
+expandir([], []).
+expandir([Elemento-Cantidad | Resto], Lista) :-
+    Cantidad > 0,
+    repetir_elemento(Elemento, Cantidad, Lista, Pendiente),
+    expandir(Resto, Pendiente).
+
+% repetir_elemento(+Elemento, +Cantidad, ?Lista, ?Pendiente)
+% Lista empieza con Cantidad copias de Elemento y continúa con Pendiente.
+repetir_elemento(_, 0, Pendiente, Pendiente).
+repetir_elemento(Elemento, Cantidad, [Elemento | Resto], Pendiente) :-
+    Cantidad > 0,
+    Siguiente is Cantidad - 1,
+    repetir_elemento(Elemento, Siguiente, Resto, Pendiente).
