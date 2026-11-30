@@ -43,3 +43,12 @@ prelacion_total(A, B) :-
 prelacion_total(A, B) :-
     prela(A, Intermedia),
     prelacion_total(Intermedia, B).
+
+% cadena(?A, ?B, ?Camino)
+% Camino va de A a B y cada materia prela directamente a la siguiente.
+cadena(A, B, [A, B]) :-
+    prela(A, B).
+
+cadena(A, B, [A | Resto]) :-
+    prela(A, Intermedia),
+    cadena(Intermedia, B, Resto).
