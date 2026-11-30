@@ -57,3 +57,22 @@ requisitos(ci2525, [ma1111]).
 % puede_inscribir(?Estudiante, ?Materia)
 
 % companeros(?E1, ?E2)
+
+% profesor_de(?Profesor, ?Estudiante)
+% Profesor dicta una materia en la que Estudiante está o estuvo inscrito.
+profesor_de(Profesor, Estudiante) :-
+    dicta(Profesor, Materia),
+    cursa(Estudiante, Materia).
+
+% aprobado(?Estudiante, ?Materia)
+% Estudiante cursó Materia y obtuvo una nota de 50 o más.
+aprobado(Estudiante, Materia) :-
+    cursa(Estudiante, Materia),
+    nota(Estudiante, Materia, Nota),
+    Nota >= 50.
+
+% aplazado(?Estudiante)
+% Estudiante tiene una nota menor que 50 en alguna materia.
+aplazado(Estudiante) :-
+    nota(Estudiante, _, Nota),
+    Nota < 50.

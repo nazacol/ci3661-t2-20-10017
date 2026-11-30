@@ -47,3 +47,10 @@ alguna salida desde ci3661. Cada vez que encuentra una candidata,
 la comprobación final falla y Prolog vuelve a buscar otra. Como el
 ciclo permite generar caminos cada vez más largos, la prueba se
 detuvo por tiempo en vez de devolver false.
+
+Problema 2(c)
+
+La consulta aplazado(kyoko) tiene éxito dos veces. Kyoko obtuvo
+35 en ma1111 y 48 en ci3725. Cada nota menor que 50 le da a Prolog
+una forma distinta de demostrar que Kyoko está aplazada. Por eso
+la respuesta se repite y es el comportamiento esperado.
