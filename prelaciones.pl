@@ -52,3 +52,27 @@ cadena(A, B, [A, B]) :-
 cadena(A, B, [A | Resto]) :-
     prela(A, Intermedia),
     cadena(Intermedia, B, Resto).
+
+% no_miembro(+X, +Lista)
+% X es distinto de todos los elementos de Lista.
+no_miembro(_, []).
+no_miembro(X, [Primero | Resto]) :-
+    X \== Primero,
+    no_miembro(X, Resto).
+
+% cadena_segura(+A, ?B, ?Camino)
+% Camino va de A a B por prelaciones directas sin repetir materias.
+cadena_segura(A, B, Camino) :-
+    cadena_sin_repetir(A, B, [A], Camino).
+
+% cadena_sin_repetir(+A, ?B, +Visitadas, ?Camino)
+% Camino va de A a B y cada materia después de A queda fuera de Visitadas
+% y aparece una sola vez en el camino.
+cadena_sin_repetir(A, B, Visitadas, [A, B]) :-
+    prela(A, B),
+    no_miembro(B, Visitadas).
+
+cadena_sin_repetir(A, B, Visitadas, [A | Resto]) :-
+    prela(A, Siguiente),
+    no_miembro(Siguiente, Visitadas),
+    cadena_sin_repetir(Siguiente, B, [Siguiente | Visitadas], Resto).
