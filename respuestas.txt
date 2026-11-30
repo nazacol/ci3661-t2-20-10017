@@ -1,0 +1,48 @@
+Declaración de uso de IA
+Usé ChatGPT como apoyo para escribir las reglas de Prolog, preparar las
+consultas de prueba y redactar las explicaciones. Ejecuté las pruebas
+en mi terminal con SWI-Prolog.
+
+Problema 1(c)
+
+1. Con las cláusulas en el orden original
+
+La consulta prelacion_total(ma1111, X) da primero las respuestas
+ma1112 y ci2525, porque esas son las prelaciones directas. Al pedir
+más respuestas con punto y coma, Prolog explora el árbol de búsqueda
+en profundidad. Una de sus ramas sigue este camino:
+
+ma1111 -> ci2525 -> ci2526 -> ci2527 -> ci3725 -> ci4721 -> ma1111
+
+Al volver a ma1111, Prolog puede recorrer esa misma rama otra vez.
+Por eso aparecen respuestas repetidas y la búsqueda no termina si
+sigo pidiendo todas las respuestas.
+
+La consulta prelacion_total(ci3661, ma1111) devuelve false. No hay
+una prelación directa de ci3661 a ma1111 ni un hecho que permita
+dar un primer paso desde ci3661. Las dos cláusulas fallan.
+
+2. Con la cláusula recursiva primero
+
+Con ma1111 y X, Prolog intenta bajar por la rama recursiva antes
+de intentar la cláusula directa. La rama vuelve a ma1111 y sigue
+creciendo, así que la prueba se detuvo sin mostrar una respuesta.
+
+Con ci3661 y ma1111, la consulta sigue dando false. El primer
+objetivo de la cláusula recursiva busca una materia que venga
+después de ci3661. Como no encuentra ninguna, pasa a la cláusula
+directa, que también falla.
+
+3. Con los objetivos de la cláusula recursiva invertidos
+
+Con ma1111 y X, la primera respuesta sigue siendo ma1112 porque
+la cláusula directa se prueba primero. Al pasar a la cláusula
+recursiva, Prolog intenta resolver la llamada con Intermedia libre
+y deja para después la comprobación de que ma1111 prela a esa materia.
+
+Con ci3661 y ma1111, la cláusula directa falla. Luego Prolog busca
+materias que prelen a ma1111 sin haber comprobado primero si hay
+alguna salida desde ci3661. Cada vez que encuentra una candidata,
+la comprobación final falla y Prolog vuelve a buscar otra. Como el
+ciclo permite generar caminos cada vez más largos, la prueba se
+detuvo por tiempo en vez de devolver false.
