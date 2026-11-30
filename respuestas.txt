@@ -71,3 +71,58 @@ cuando X y Y todavía son variables distintas. La comparación
 tiene éxito en ese momento, pero luego ambas variables pueden
 tomar el mismo valor. Por eso aparecen pares como madoka-madoka
 y mami-mami.
+
+Problema 3(c) - Tabla de modos
+
+Carnet: 20-10017
+D = [2,0,1,0,0,1,7]
+D comprimida = [2-1,0-1,1-1,0-2,1-1,7-1]
+
+comprimir/2
+
+(+,+) comprimir([2,0,1,0,0,1,7], [2-1,0-1,1-1,0-2,1-1,7-1]).
+Resultado: true.
+La regla cuenta las repeticiones consecutivas y los pares coinciden
+con los que le di en la consulta.
+
+(+,-) comprimir([2,0,1,0,0,1,7], C).
+Resultado: C = [2-1,0-1,1-1,0-2,1-1,7-1].
+Como la lista está dada, la regla puede saber dónde termina cada grupo.
+
+(-,+) comprimir(L, [2-1,0-1,1-1,0-2,1-1,7-1]).
+Resultado: no termina. timeout detuvo la prueba con el código 124
+después de dos segundos, sin imprimir una lista.
+Con L libre, contar_corrida/5 sigue probando grupos cada vez más largos
+antes de intentar pasar al siguiente grupo.
+
+(-,-) comprimir(L, C).
+Primera respuesta: L = C, C = [].
+La primera cláusula de comprimir/2 permite que ambas listas sean vacías.
+
+expandir/2
+
+(+,+) expandir([2-1,0-1,1-1,0-2,1-1,7-1], [2,0,1,0,0,1,7]).
+Resultado: true.
+Las cantidades son positivas y las repeticiones coinciden con la lista dada.
+
+(+,-) expandir([2-1,0-1,1-1,0-2,1-1,7-1], L).
+Resultado: L = [2,0,1,0,0,1,7].
+La regla conoce cada cantidad y puede bajar el contador hasta cero.
+
+(-,+) expandir(C, [2,0,1,0,0,1,7]).
+Resultado: error "Arguments are not sufficiently instantiated".
+Cantidad todavía no tiene valor cuando la regla intenta evaluar Cantidad > 0.
+
+(-,-) expandir(C, L).
+Primera respuesta: C = L, L = [].
+Al pedir otra respuesta con punto y coma, aparece el mismo error.
+La primera cláusula devuelve las listas vacías. Luego la segunda cláusula
+intenta evaluar Cantidad > 0 sin conocer la cantidad.
+
+Sí se puede escribir un solo predicado que funcione en (+,-) y (-,+).
+Si se conoce la lista original, se cuentan los grupos consecutivos. Si se
+conoce la lista comprimida, se reconstruyen los grupos con las cantidades
+dadas. En mi código habría que elegir qué regla usar según el argumento
+disponible, para que la aritmética se haga con valores conocidos. Al
+reconstruir también habría que comprobar que dos pares consecutivos tengan
+elementos distintos, porque si son iguales deberían formar un solo grupo.
