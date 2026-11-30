@@ -1,6 +1,7 @@
 Declaración de uso de IA
-Usé ChatGPT como apoyo para escribir las reglas de Prolog, preparar las
-consultas de prueba y redactar las explicaciones. Ejecuté las pruebas
+Usé ChatGPT como apoyo para preparar las
+consultas de prueba y apoyo en codigo.
+Ejecuté las pruebas
 en mi terminal con SWI-Prolog.
 
 Problema 1(c)
